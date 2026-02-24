@@ -1,0 +1,30 @@
+---
+
+name: 'backend-ai-template'
+debug: false
+profiles:
+- 'prod'
+- 'sentry'
+
+log_level: INFO
+
+sentry:
+  dns: ${SENTRY_DSN}
+
+module:
+  common:
+    tortoise:
+      url: ${DATABASE_URL}
+      pool_size: 20
+      max_overflow: 10
+      enable_echo: false
+  example:
+    langsmith:
+      api_key: ${LANGSMITH_API_KEY}
+      api_url: https://api.smith.langchain.com
+      project: backend-ai-template-prod
+      tracing_enabled: true
+      tracing_sample_rate: 0.2
+      tracing_tags:
+        - prod
+      prompt_key: template-prompt-prod

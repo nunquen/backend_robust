@@ -1,0 +1,38 @@
+project_name = "backend-template"
+environment  = "staging"
+aws_region   = "eu-central-1"
+aws_profile  = "backend-staging"
+
+vpc_cidr             = "10.0.0.0/16"
+availability_zones   = ["eu-central-1a", "eu-central-1b"]
+public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs = ["10.0.101.0/24", "10.0.102.0/24"]
+
+container_port          = 3001
+health_check_path       = "/health"
+certificate_arn         = ""
+alb_deletion_protection = false
+
+ecs_image_tag                 = "latest"
+ecs_task_cpu                  = "256"
+ecs_task_memory               = "512"
+ecs_desired_count             = 1
+ecs_log_level                 = "info"
+stand_alone_mode              = false
+ecs_log_retention_days        = 7
+ecs_enable_container_insights = false
+ecs_enable_execute_command    = false
+ecs_extra_env_vars            = []
+
+db_engine_version          = "16.11"
+db_instance_class          = "db.t4g.micro"
+db_allocated_storage       = 20
+db_database_name           = "app"
+db_master_username         = "app_admin"
+db_multi_az                = false
+db_backup_retention_period = 7
+db_skip_final_snapshot     = true
+db_deletion_protection     = false
+
+langsmith_api_key = ""
+openai_api_key    = ""

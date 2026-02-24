@@ -1,0 +1,45 @@
+[tool.poetry]
+name = "backend-ai-template"
+version = "0.1.0"
+description = "Reusable Python backend template (FastAPI + DI + Tortoise + Aerich)."
+authors = ["Your Team <dev@example.com>"]
+readme = "README.md"
+
+packages = [
+    { include = "src" }
+]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.dependencies]
+python = ">=3.13.9,<3.15"
+dependency-injector = {extras = ["yaml"], version = "^4.45.0"}
+fastapi = "^0.115.6"
+uvicorn = {extras = ["standard"], version = "^0.32.0"}
+pydantic = "^2.10.0"
+pydantic-settings = "^2.6.0"
+email-validator = "^2.3.0"
+sentry-sdk = {version = "^2.19.0", extras = ["fastapi"]}
+httpx = "^0.28.1"
+python-dotenv = "^1.0.0"
+tortoise-orm = {extras = ["asyncpg"], version = "0.20.0"}
+aerich = "^0.7.2"
+langsmith = "^0.4.38"
+langchain-core = "^0.3.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^8.4"
+pytest-cov = "^6.0.0"
+coverage = "^7.6.9"
+pytest-asyncio = "^0.24.0"
+websockets = "^14.1"
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^4.0.1"
+
+[tool.aerich]
+tortoise_orm = "src.module.common.infrastructure.tortoise.config.TORTOISE_ORM"
+location = "./migrations"
+src_folder = "./."

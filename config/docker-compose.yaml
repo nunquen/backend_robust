@@ -1,0 +1,29 @@
+---
+
+name: 'backend-ai-template'
+debug: true
+profiles:
+- 'docker'
+
+log_level: DEBUG
+
+sentry:
+  dns: ${SENTRY_DSN}
+
+module:
+  common:
+    tortoise:
+      url: postgres://app_user:app_password@postgres:5432/app
+      pool_size: 10
+      max_overflow: 5
+      enable_echo: false
+  example:
+    langsmith:
+      api_key: ${LANGSMITH_API_KEY}
+      api_url: https://api.smith.langchain.com
+      project: backend-ai-template-docker
+      tracing_enabled: true
+      tracing_sample_rate: 1.0
+      tracing_tags:
+        - docker
+      prompt_key: template-prompt-docker

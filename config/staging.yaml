@@ -1,0 +1,29 @@
+---
+
+name: 'backend-ai-template'
+debug: false
+profiles:
+- 'staging'
+
+log_level: INFO
+
+sentry:
+  dns: ${SENTRY_DSN}
+
+module:
+  common:
+    tortoise:
+      url: ${DATABASE_URL}
+      pool_size: 10
+      max_overflow: 5
+      enable_echo: false
+  example:
+    langsmith:
+      api_key: ${LANGSMITH_API_KEY}
+      api_url: https://api.smith.langchain.com
+      project: backend-ai-template-staging
+      tracing_enabled: true
+      tracing_sample_rate: 0.3
+      tracing_tags:
+        - staging
+      prompt_key: template-prompt-staging

@@ -1,0 +1,38 @@
+project_name = "backend-template"
+environment  = "prod"
+aws_region   = "eu-west-1"
+aws_profile  = "backend-prod"
+
+vpc_cidr             = "10.1.0.0/16"
+availability_zones   = ["eu-west-1a", "eu-west-1b"]
+public_subnet_cidrs  = ["10.1.1.0/24", "10.1.2.0/24"]
+private_subnet_cidrs = ["10.1.101.0/24", "10.1.102.0/24"]
+
+container_port          = 3001
+health_check_path       = "/health"
+certificate_arn         = ""
+alb_deletion_protection = true
+
+ecs_image_tag                 = "latest"
+ecs_task_cpu                  = "512"
+ecs_task_memory               = "1024"
+ecs_desired_count             = 2
+ecs_log_level                 = "info"
+stand_alone_mode              = false
+ecs_log_retention_days        = 30
+ecs_enable_container_insights = true
+ecs_enable_execute_command    = false
+ecs_extra_env_vars            = []
+
+db_engine_version          = "16.11"
+db_instance_class          = "db.t4g.small"
+db_allocated_storage       = 100
+db_database_name           = "app"
+db_master_username         = "app_admin"
+db_multi_az                = true
+db_backup_retention_period = 30
+db_skip_final_snapshot     = false
+db_deletion_protection     = true
+
+langsmith_api_key = ""
+openai_api_key    = ""

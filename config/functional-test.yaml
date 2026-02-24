@@ -1,0 +1,30 @@
+---
+
+name: 'backend-ai-template'
+debug: true
+profiles:
+- 'test'
+
+log_level: DEBUG
+
+sentry:
+  dns: ${SENTRY_DSN}
+
+module:
+  common:
+    tortoise:
+      url: postgres://app_user:app_password@localhost:5432/app
+      pool_size: 5
+      max_overflow: 2
+      enable_echo: false
+      enabled: false
+  example:
+    langsmith:
+      api_key: ${LANGSMITH_API_KEY}
+      api_url: https://api.smith.langchain.com
+      project: backend-ai-template-tests
+      tracing_enabled: false
+      tracing_sample_rate: 0.0
+      tracing_tags:
+        - test
+      prompt_key: template-prompt-test

@@ -1,0 +1,61 @@
+name: Build & Deploy (Prod)
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      PYTHON_VERSION: "3.14.0"
+      ENV_TAG: "prod"
+      AWS_REGION: "eu-west-1"
+      IMAGE_TAG: "prod-${{ github.sha }}"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq
+
+      - name: Install Poetry
+        run: |
+          python -m pip install --user pipx
+          python -m pipx ensurepath
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+          pipx install poetry
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.5.7
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Build and push Docker image to ECR (Prod)
+        env:
+          NO_CACHE: "true"
+        run: ./scripts/docker-build-push.sh ${ENV_TAG} ${IMAGE_TAG}
+
+      - name: Deploy to ECS (Prod)
+        run: ./scripts/deploy.sh ${ENV_TAG} ${IMAGE_TAG}

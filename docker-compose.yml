@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: backend-template-postgres
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${POSTGRES_DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - main
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    container_name: backend-template-api
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      APP_CONFIGURATION_FILE: /opt/config/docker-compose.yaml
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB_PORT: ${POSTGRES_DB_PORT:-5432}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+    command:
+      - api
+      - --host=0.0.0.0
+      - --port=3001
+      - --reload
+    ports:
+      - "3001:3001"
+    volumes:
+      - .:/opt/
+    networks:
+      - main
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+networks:
+  main:
+    name: backend-template-network
+    driver: bridge
+
+volumes:
+  postgres_data:
